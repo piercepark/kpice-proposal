@@ -70,6 +70,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdro
 .strip figcaption{font-size:14px;color:var(--ink2);margin-top:10px}
 .strip figcaption i{font-style:normal;font-weight:800;color:var(--accent);margin-right:6px}
 .strip video{display:block;width:100%;height:100%;object-fit:cover;background:#f3dfd0}
+.ph video{display:block;width:100%;height:100%;object-fit:cover;background:var(--warm)}
 .strip img,.ph img{transition:transform .7s ease}
 .strip figure:hover img,a:hover .ph img{transform:scale(1.035)}
 .hero-foot{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end;padding:38px 0 104px}
@@ -523,12 +524,12 @@ footer{margin-top:112px;border-top:1px solid var(--line);padding:40px 0 48px;fon
         <p>교실은 매일 강아지가 등원하는 유치원이에요. 보호자 수업도, 전문가 실습도 이 하루 안에서 해요.</p>
       </div>
       <div class="grid3">
-        <figure class="tile"><div class="ph" style="aspect-ratio:3/2"><img src="images/day-arrive.jpg" alt="아침에 유리문으로 들어오는 포메라니안" loading="lazy"></div><figcaption class="cap"><b>등원</b><span>인사하고 컨디션 살피기</span></figcaption></figure>
-        <figure class="tile"><div class="ph" style="aspect-ratio:3/2"><img src="images/day-nosework.jpg" alt="노즈워크 매트에 코를 묻은 닥스훈트" loading="lazy"></div><figcaption class="cap"><b>노즈워크</b><span>냄새로 푸는 스트레스</span></figcaption></figure>
-        <figure class="tile"><div class="ph" style="aspect-ratio:3/2"><img src="images/day-play.jpg" alt="놀이방에서 인형을 함께 무는 소형견들" loading="lazy"></div><figcaption class="cap"><b>함께 놀기</b><span>친구와 지내는 법</span></figcaption></figure>
-        <figure class="tile"><div class="ph" style="aspect-ratio:3/2"><img src="images/day-nap.jpg" alt="방석 위에서 함께 자는 강아지 두 마리" loading="lazy"></div><figcaption class="cap"><b>낮잠</b><span>쉬는 법도 배워요</span></figcaption></figure>
-        <figure class="tile"><div class="ph" style="aspect-ratio:3/2"><img src="images/day-walk.jpg" alt="은행잎 길을 훈련사와 걷는 비숑" loading="lazy"></div><figcaption class="cap"><b>산책</b><span>줄 당기지 않고 걷기</span></figcaption></figure>
-        <figure class="tile"><div class="ph" style="aspect-ratio:3/2"><img src="images/day-home.jpg" alt="하원 때 보호자에게 뛰어가는 토이푸들" loading="lazy"></div><figcaption class="cap"><b>하원</b><span>오늘 기록을 보호자에게</span></figcaption></figure>
+        <figure class="tile"><div class="ph" style="aspect-ratio:3/2"><video src="video/day-arrive.mp4" poster="images/day-arrive.jpg" muted loop playsinline preload="none" aria-label="아침에 유리문으로 들어오는 포메라니안"></video></div><figcaption class="cap"><b>등원</b><span>인사하고 컨디션 살피기</span></figcaption></figure>
+        <figure class="tile"><div class="ph" style="aspect-ratio:3/2"><video src="video/day-nosework.mp4" poster="images/day-nosework.jpg" muted loop playsinline preload="none" aria-label="노즈워크 매트에 코를 묻은 닥스훈트"></video></div><figcaption class="cap"><b>노즈워크</b><span>냄새로 푸는 스트레스</span></figcaption></figure>
+        <figure class="tile"><div class="ph" style="aspect-ratio:3/2"><video src="video/day-play.mp4" poster="images/day-play.jpg" muted loop playsinline preload="none" aria-label="놀이방에서 인형을 함께 무는 소형견들"></video></div><figcaption class="cap"><b>함께 놀기</b><span>친구와 지내는 법</span></figcaption></figure>
+        <figure class="tile"><div class="ph" style="aspect-ratio:3/2"><video src="video/day-nap.mp4" poster="images/day-nap.jpg" muted loop playsinline preload="none" aria-label="방석 위에서 함께 자는 강아지 두 마리"></video></div><figcaption class="cap"><b>낮잠</b><span>쉬는 법도 배워요</span></figcaption></figure>
+        <figure class="tile"><div class="ph" style="aspect-ratio:3/2"><video src="video/day-walk.mp4" poster="images/day-walk.jpg" muted loop playsinline preload="none" aria-label="은행잎 길을 훈련사와 걷는 비숑"></video></div><figcaption class="cap"><b>산책</b><span>줄 당기지 않고 걷기</span></figcaption></figure>
+        <figure class="tile"><div class="ph" style="aspect-ratio:3/2"><video src="video/day-home.mp4" poster="images/day-home.jpg" muted loop playsinline preload="none" aria-label="하원 때 보호자에게 뛰어가는 토이푸들"></video></div><figcaption class="cap"><b>하원</b><span>오늘 기록을 보호자에게</span></figcaption></figure>
       </div>
     </div>
   </section>
@@ -579,14 +580,14 @@ footer{margin-top:112px;border-top:1px solid var(--line);padding:40px 0 48px;fon
 </div>
 
 <script>
-/* 수업 5컷 영상: 화면에 보일 때만 재생, 움직임 줄이기 설정이면 정지 사진 */
+/* 수업 5컷·유치원의 하루 영상: 화면에 보일 때만 재생, 움직임 줄이기 설정이면 정지 사진 */
 (() => {
-  const vids = [...document.querySelectorAll('.strip video')];
+  const vids = [...document.querySelectorAll('main video')];
   if (!vids.length) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const stopAll = () => vids.forEach(v => { v.pause(); });
   if (reduce.matches) { vids.forEach(v => { v.removeAttribute('autoplay'); v.preload = 'none'; }); stopAll(); return; }
-  vids.forEach((v, k) => { v.playbackRate = 1; v.addEventListener('loadedmetadata', () => { v.currentTime = Math.min(k * 0.6, (v.duration || 1) * 0.5); }, { once: true }); });
+  vids.forEach((v, k) => { const shift = () => { v.currentTime = ((k % 5) * 0.9) % Math.max(1, (v.duration || 6) - 0.5); }; v.readyState >= 1 ? shift() : v.addEventListener('loadedmetadata', shift, { once: true }); });
   const io = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }), { threshold: 0.25 });
   vids.forEach(v => io.observe(v));
 })();
