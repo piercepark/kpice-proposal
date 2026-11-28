@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KPICE 홈페이지 개선안 · 박민규 제안</title>
+<meta name="description" content="한국반려동물평생교육원 홈페이지 개선 제안(시안). 2027년 교육사업 계획의 보호자·전문가·기관 과정을 화면으로 옮겼습니다.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="한국반려동물평생교육원 홈페이지 개선안 (박민규 제안)">
+<meta property="og:description" content="2027년 교육사업 계획을 반영한 홈페이지 시안입니다. 공식 사이트가 아니며, 사진·영상은 AI로 만든 예시입니다.">
+<meta property="og:image" content="https://piercepark.github.io/kpice-proposal/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://piercepark.github.io/kpice-proposal/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root{
+  --ink:#2b2420; --ink2:#4d433d; --sub:#857971; --mute:#b5aba3;
+  --line:#ece4da; --paper:#fffdf9; --warm:#f7f0e6; --sage:#e8ece2;
+  --accent:#e9684f; --point-tint:#fbe8e1; --point-soft:#ffb9aa;
+  --pad:28px; --gap:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  font-size:16px;line-height:1.6;color:var(--ink);background:var(--paper);
+  word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+.wrap{padding:0 var(--pad);max-width:1680px;margin:0 auto}
+
+/* 띠 */
+.proposal{background:var(--point-tint);color:var(--ink);font-size:13px;line-height:1.5;padding:9px var(--pad);text-align:center;text-wrap:balance}
+.proposal b{font-weight:800;color:#c94f38;margin-right:6px}
+.marquee{background:var(--ink);color:#fff;font-size:13px;font-weight:500;overflow:hidden;white-space:nowrap;height:34px;display:flex;align-items:center}
+.marquee .track{display:inline-flex;gap:64px;padding-right:64px;animation:flow 48s linear infinite}
+.marquee span b{font-weight:800;margin-right:8px;color:var(--point-soft)}
+@keyframes flow{to{transform:translateX(-50%)}}
+
+/* 머리 */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent}
+.bar{height:66px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
+.nav{display:flex;gap:26px;font-size:15px;font-weight:700}
+.nav a:hover,.util a.txt:hover{color:var(--sub)}
+.logo{display:flex;flex-direction:column;align-items:center;line-height:1}
+.logo b{font-size:27px;font-weight:900;letter-spacing:-.045em}
+.logo small{font-size:11px;font-weight:600;color:var(--sub);margin-top:5px}
+.util{display:flex;justify-content:flex-end;gap:10px;align-items:center}
+.pill{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:700;border:1.5px solid var(--ink);white-space:nowrap;transition:background .2s,color .2s}
+.pill.dark{background:var(--ink);color:#fff}
+.pill.dark:hover{background:#333;border-color:#333}
+.pill.line:hover{background:var(--ink);color:#fff}
+.pill.point{background:var(--accent);border-color:var(--accent);color:#fff}
+.pill.point:hover{background:#d8573f;border-color:#d8573f}
+.pill.lg{height:54px;padding:0 28px;font-size:16px}
+.menu{display:none}
+
+/* 히어로 */
+.hero{padding-top:30px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero h1{font-size:clamp(42px,8.4vw,150px);font-weight:900;line-height:.98;letter-spacing:-.05em;margin-top:14px;text-wrap:balance}
+.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:14px}
+.lesson{display:flex;justify-content:space-between;gap:16px;align-items:baseline;margin-top:34px;padding-top:14px;border-top:1.5px solid var(--ink);font-size:15px}
+.lesson b{font-weight:800}
+.lesson span{color:var(--sub)}
+.strip .ph{aspect-ratio:3/4}
+.strip figcaption{font-size:14px;color:var(--ink2);margin-top:10px}
+.strip figcaption i{font-style:normal;font-weight:800;color:var(--accent);margin-right:6px}
+.strip video{display:block;width:100%;height:100%;object-fit:cover;background:#f3dfd0}
+.strip img,.ph img{transition:transform .7s ease}
+.strip figure:hover img,a:hover .ph img{transform:scale(1.035)}
+.hero-foot{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end;padding:38px 0 104px}
+.hero-foot p{font-size:clamp(22px,2.2vw,32px);line-height:1.4;font-weight:700;letter-spacing:-.025em;text-wrap:pretty}
+.hero-foot p span{display:block;color:var(--sub);font-weight:600;font-size:.72em;margin-top:10px;letter-spacing:-.01em}
+.hero-foot .cta{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+
+/* 공통 섹션 */
+section{scroll-margin-top:84px}
+.sec{padding:112px 0}
+.warm{background:var(--warm)}
+.sage{background:var(--sage)}
+.kicker{font-size:14px;font-weight:800;color:var(--accent);margin-bottom:10px}
+.h2{font-size:clamp(34px,5.2vw,84px);font-weight:900;line-height:1.03;letter-spacing:-.045em;text-wrap:balance}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:52px}
+.head p{font-size:18px;line-height:1.65;color:var(--ink2);max-width:540px;justify-self:end;text-wrap:pretty}
+.head p b{color:var(--ink)}
+.ph{overflow:hidden;background:var(--warm)}
+
+/* 세 고객 */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:52px 28px}
+.tile .ph{aspect-ratio:3/2}
+.tile .cap{display:flex;justify-content:space-between;gap:16px;margin-top:14px;font-size:15px;align-items:baseline}
+.tile .cap b{font-weight:700}
+.tile .cap span{color:var(--sub);text-align:right}
+.tile.who .cap b{font-size:25px;font-weight:900;letter-spacing:-.035em}
+.tile.who .cap span{font-size:16px;color:var(--ink2);font-weight:600}
+.tile.who p{font-size:16px;color:var(--sub);margin-top:6px}
+
+/* 입구 카드 */
+.entry{display:grid;grid-template-columns:1fr 1.15fr;background:var(--point-tint);margin-bottom:var(--gap)}
+.entry .ph{aspect-ratio:auto;min-height:320px}
+.entry .txt{padding:34px 36px;display:flex;flex-direction:column;gap:14px}
+.entry h3{font-size:clamp(26px,2.6vw,40px);font-weight:900;letter-spacing:-.04em;line-height:1.15}
+.entry p{font-size:17px;color:var(--ink2)}
+.entry .meta{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:18px;border-top:1px solid rgba(43,36,32,.14)}
+.entry .meta strong{font-size:30px;font-weight:900;letter-spacing:-.03em}
+.entry .meta small{display:block;font-size:14px;color:var(--sub)}
+
+/* 과정 카드 */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.cards.c4{grid-template-columns:repeat(4,1fr)}
+.card{border:1.5px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;padding:16px 16px 20px;transition:background .2s}
+.card:hover{background:var(--warm)}
+.card .t{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;min-height:48px}
+.card .t h3{font-size:19px;font-weight:800;line-height:1.3;letter-spacing:-.02em}
+.card .t h3 small{display:block;font-size:14px;font-weight:600;color:var(--sub);margin-top:3px;letter-spacing:0}
+.tag{flex-shrink:0;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--ink);color:#fff;line-height:1.35}
+.tag.a{background:var(--accent)}
+.tag.o{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.card .ph{aspect-ratio:4/3;margin:14px 0 16px}
+.card .promise{font-size:16px;font-weight:700;line-height:1.5;letter-spacing:-.01em}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;line-height:1.5;margin-top:14px}
+.card dt{color:var(--sub)}
+.card dd{color:var(--ink2)}
+.card .price{margin-top:auto;padding-top:18px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.card .price strong{font-size:25px;font-weight:900;letter-spacing:-.03em}
+.card .price s{font-size:14px;color:var(--mute)}
+.card .price small{font-size:13px;color:var(--sub);width:100%}
+.note-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;margin-top:var(--gap);padding:20px 22px;background:#fff;border:1.5px solid var(--line);font-size:16px}
+.note-row b{font-weight:800}
+.note-row span{color:var(--sub)}
+
+/* 약속 세 가지 */
+.gets{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink);margin-bottom:52px}
+.get{padding:26px 28px 6px 0}
+.get + .get{padding-left:28px;border-left:1px solid var(--line)}
+.get .no{font-size:15px;font-weight:800;color:var(--accent)}
+.get h3{font-size:clamp(28px,3vw,46px);font-weight:900;letter-spacing:-.04em;line-height:1.1;margin-top:8px}
+.get p{font-size:17px;color:var(--ink2);margin-top:10px}
+
+/* 기관 */
+.org{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
+.org .ph{aspect-ratio:3/2}
+.rows{border-top:2px solid var(--ink)}
+.rows h3{font-size:15px;font-weight:800;color:var(--sub);padding:18px 0 6px}
+.row{display:grid;grid-template-columns:1fr auto;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px;align-items:baseline}
+.row b{font-weight:700}
+.row span{color:var(--sub);font-size:15px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{font-size:15px;font-weight:700;padding:9px 15px;border-radius:999px;border:1.5px solid var(--ink);background:#fff}
+.law{margin-top:22px;padding:20px 22px;background:var(--point-tint);color:var(--ink);font-size:16px;line-height:1.6}
+.law b{display:block;font-size:19px;font-weight:800;margin-bottom:4px;color:#c94f38}
+
+/* 숫자 */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+.num{background:#fff;padding:28px 26px 28px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between}
+.num .k{font-size:14px;font-weight:800;color:var(--accent)}
+.num b{font-size:clamp(48px,5.4vw,96px);font-weight:900;letter-spacing:-.05em;line-height:1;margin-top:18px}
+.num span{font-size:16px;color:var(--ink2);line-height:1.5;margin-top:16px}
+.basis{font-size:14px;color:var(--sub);margin-top:14px}
+
+/* 먼저 알려 드리는 것 */
+.facts{border-top:2px solid var(--ink)}
+.fact{display:grid;grid-template-columns:220px 1fr;gap:28px;padding:26px 0;border-bottom:1px solid var(--line)}
+.fact h3{font-size:22px;font-weight:900;letter-spacing:-.03em}
+.fact p{font-size:17px;color:var(--ink2);line-height:1.65}
+.fact p b{color:var(--ink)}
+.fact .todo{display:inline-block;margin-left:6px;font-size:13px;font-weight:800;color:var(--accent)}
+
+/* 수료생 */
+.grad{display:grid;grid-template-columns:1.25fr 1fr;gap:28px}
+.grad .ph{aspect-ratio:3/2}
+.voices{border-top:2px solid var(--ink)}
+.voice{padding:22px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:64px 1fr;gap:4px 16px;align-items:baseline}
+.voice .k{font-size:14px;font-weight:800;color:var(--accent);grid-row:span 2}
+.voice b{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.4;color:var(--mute)}
+.voice span{font-size:15px;color:var(--sub)}
+.voices .open{padding:18px 0;font-size:15px;color:var(--ink2)}
+
+/* 대괄호 띠 */
+.bracket{position:relative;margin:0 var(--pad);padding:48px 24px;text-align:center;max-width:1624px}
+@media (min-width:1736px){.bracket{margin:0 auto}}
+.bracket i{position:absolute;width:30px;height:30px;border:3px solid var(--ink)}
+.bracket i.tl{top:0;left:0;border-right:0;border-bottom:0}
+.bracket i.tr{top:0;right:0;border-left:0;border-bottom:0}
+.bracket i.bl{bottom:0;left:0;border-right:0;border-top:0}
+.bracket i.br{bottom:0;right:0;border-left:0;border-top:0}
+.bracket h2{font-size:clamp(28px,3.6vw,56px);font-weight:900;letter-spacing:-.045em;line-height:1.12}
+.bracket p{font-size:17px;color:var(--ink2);margin-top:12px}
+.bracket .cta{display:flex;gap:10px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+
+/* 바닥 */
+footer{margin-top:112px;border-top:1px solid var(--line);padding:40px 0 48px;font-size:14px;color:var(--sub);line-height:1.75}
+.foot{display:grid;grid-template-columns:1fr 1.2fr;gap:40px}
+.foot b{color:var(--ink);font-size:16px}
+.foot .note{justify-self:end;max-width:640px}
+.sticky-cta{display:none}
+
+@media (prefers-reduced-motion:reduce){
+  .marquee .track{animation:none}
+  .strip img,.ph img{transition:none}
+}
+
+/* 태블릿 */
+@media (max-width:1180px){
+  .cards.c4{grid-template-columns:repeat(2,1fr)}
+  .nums{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  :root{--pad:20px;--gap:12px}
+  .bar{grid-template-columns:auto 1fr auto;height:58px}
+  .nav{display:none}
+  .logo{align-items:flex-start}
+  .logo b{font-size:23px}
+  .util .pill.line{display:none}
+  .menu{display:block;position:relative}
+  .menu summary{list-style:none;cursor:pointer;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu summary i{width:22px;height:2px;background:var(--ink);position:relative;display:block}
+  .menu summary i::before,.menu summary i::after{content:"";position:absolute;left:0;width:22px;height:2px;background:var(--ink)}
+  .menu summary i::before{top:-7px}.menu summary i::after{top:7px}
+  .menu nav{position:absolute;right:0;top:50px;background:#fff;border:1.5px solid var(--ink);display:flex;flex-direction:column;min-width:210px}
+  .menu nav a{padding:14px 18px;font-size:16px;font-weight:700;border-bottom:1px solid var(--line)}
+  .menu nav a:last-child{border-bottom:0}
+  .util{gap:4px}
+  .util .pill.dark{height:40px;padding:0 15px;font-size:14px}
+  .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);gap:10px;margin:14px calc(var(--pad) * -1) 0;padding:0 var(--pad);scrollbar-width:none}
+  .strip::-webkit-scrollbar{display:none}
+  .strip figure{flex:0 0 64%;scroll-snap-align:start}
+  .lesson{flex-direction:column;gap:2px}
+  .hero-foot{grid-template-columns:1fr;gap:24px;padding:28px 0 72px}
+  .hero-foot .cta{justify-content:flex-start}
+  .sec{padding:72px 0}
+  .head{grid-template-columns:1fr;gap:14px;margin-bottom:34px}
+  .head p{justify-self:start}
+  .grid3{grid-template-columns:1fr;gap:34px}
+  .entry{grid-template-columns:1fr}
+  .entry .ph{min-height:0;aspect-ratio:3/2}
+  .entry .txt{padding:24px 22px}
+  .cards,.cards.c4{grid-template-columns:1fr}
+  .card .ph{aspect-ratio:3/2}
+  .gets{grid-template-columns:1fr;margin-bottom:36px}
+  .get,.get + .get{padding:22px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .org,.grad{grid-template-columns:1fr;gap:28px}
+  .row{grid-template-columns:1fr;gap:2px}
+  .row span{white-space:normal}
+  .nums{gap:10px}
+  .num{min-height:170px;padding:20px 18px}
+  .num span{font-size:14px}
+  .fact{grid-template-columns:1fr;gap:8px;padding:22px 0}
+  .fact h3{font-size:20px}
+  .voice{grid-template-columns:1fr}
+  .voice .k{grid-row:auto}
+  .voice b{font-size:19px}
+  .bracket{padding:40px 18px}
+  .foot{grid-template-columns:1fr;gap:16px}
+  .foot .note{justify-self:start}
+  footer{margin-top:72px;padding-bottom:110px}
+  .sticky-cta{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line)}
+  .sticky-cta a{flex:1;height:52px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800}
+  .sticky-cta .k{flex:0 0 38%;background:var(--paper);color:var(--ink);border:1.5px solid var(--ink)}
+  .sticky-cta .c{background:var(--accent);color:#fff}
+}
+@media (max-width:540px){
+  .hero h1{font-size:clamp(38px,11.4vw,54px)}
+  .tile.who .cap b{font-size:23px}
+  .num b{font-size:44px}
+}
+</style>
+</head>
+<body>
+
+<div class="proposal" role="note"><b>홈페이지 개선 제안(시안)</b>박민규가 만든 페이지로, 한국반려동물평생교육원 공식 사이트가 아닙니다. 사진·영상은 AI로 만든 예시이고, 신청 버튼은 동작하지 않습니다.</div>
+<div class="marquee" aria-label="안내">
+  <div class="track">
+    <span><b>처음이라면</b>노즈워크 원데이 90분 — 집에서 할 놀이 3가지를 가져가요</span>
+    <span><b>보호자 에듀클래스</b>퍼피 · 혼자 있기 · 노견 홈케어 — 주 1회 4주</span>
+    <span><b>전문가 과정</b>펫 에듀케어 전문지도사 1급 100시간 — 유치원 현장 실습</span>
+    <span><b>자격 안내</b>등록민간자격 제2022-002275호 · 관리기관 ㈜반려동물</span>
+    <span aria-hidden="true"><b>처음이라면</b>노즈워크 원데이 90분 — 집에서 할 놀이 3가지를 가져가요</span>
+    <span aria-hidden="true"><b>보호자 에듀클래스</b>퍼피 · 혼자 있기 · 노견 홈케어 — 주 1회 4주</span>
+    <span aria-hidden="true"><b>전문가 과정</b>펫 에듀케어 전문지도사 1급 100시간 — 유치원 현장 실습</span>
+    <span aria-hidden="true"><b>자격 안내</b>등록민간자격 제2022-002275호 · 관리기관 ㈜반려동물</span>
+  </div>
+</div>
+
+<header>
+  <div class="bar wrap">
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="#guardian">보호자</a>
+      <a href="#pro">전문가</a>
+      <a href="#org">기관</a>
+      <a href="#facts">수강 안내</a>
+      <a href="#lookbook">유치원의 하루</a>
+    </nav>
+    <a class="logo" href="#top" aria-label="KPICE 한국반려동물평생교육원 처음으로">
+      <b>KPICE</b><small>한국반려동물평생교육원</small>
+    </a>
+    <div class="util">
+      <a class="pill line" href="#contact">카카오톡</a>
+      <a class="pill dark" href="#contact">상담 신청</a>
+      <details class="menu">
+        <summary aria-label="메뉴 열기"><i></i></summary>
+        <nav aria-label="모바일 메뉴">
+          <a href="#guardian">보호자 수업</a>
+          <a href="#pro">전문가 과정</a>
+          <a href="#org">기관 교육</a>
+          <a href="#facts">수강 안내</a>
+          <a href="#lookbook">유치원의 하루</a>
+          <a href="#contact">상담 신청</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 히어로: 유치원이 있는 교육원 -->
+  <section class="hero wrap">
+    <span class="eyebrow">털로덮인친구들 유치원이 운영합니다</span>
+    <h1>반려견 유치원이<br><em>직접 가르치는</em> 교육원</h1>
+    <div class="lesson"><b>오늘의 수업 · 매트 위에서 기다리기</b><span>보호자도 집에서 바로 따라 할 수 있는 첫 습관</span></div>
+    <div class="strip">
+      <figure><div class="ph"><video src="video/st-1.mp4" poster="images/st-1.jpg" autoplay muted loop playsinline preload="auto" aria-label="몰티즈가 매트를 가리키는 손을 올려다보는 모습"></video></div><figcaption><i>01</i>매트를 가리키면</figcaption></figure>
+      <figure><div class="ph"><video src="video/st-2.mp4" poster="images/st-2.jpg" autoplay muted loop playsinline preload="auto" aria-label="몰티즈가 매트 위에 앞발 하나를 올리는 모습"></video></div><figcaption><i>02</i>한 발을 올리고</figcaption></figure>
+      <figure><div class="ph"><video src="video/st-3.mp4" poster="images/st-3.jpg" autoplay muted loop playsinline preload="auto" aria-label="매트 가운데 앉아 카메라를 보는 몰티즈"></video></div><figcaption><i>03</i>스스로 앉아요</figcaption></figure>
+      <figure><div class="ph"><video src="video/st-4.mp4" poster="images/st-4.jpg" autoplay muted loop playsinline preload="auto" aria-label="보호자가 멀어지는 동안 매트에 엎드려 기다리는 몰티즈"></video></div><figcaption><i>04</i>멀어져도 기다리면</figcaption></figure>
+      <figure><div class="ph"><video src="video/st-5.mp4" poster="images/st-5.jpg" autoplay muted loop playsinline preload="auto" aria-label="매트에 엎드린 몰티즈에게 간식을 주는 손"></video></div><figcaption><i>05</i>그 자리에서 칭찬해요</figcaption></figure>
+    </div>
+    <div class="hero-foot">
+      <p>훈련이 아닌 이해를, 돌봄이 아닌 공존을.<span>매일 강아지가 등원하는 유치원이 교실입니다. 보호자는 우리 강아지를, 전문가는 일을 이곳에서 배워요.</span></p>
+      <div class="cta">
+        <a class="pill point lg" href="#guardian">노즈워크 원데이 신청</a>
+        <a class="pill line lg" href="#who">나에게 맞는 수업 찾기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 세 고객 -->
+  <section class="sec" id="who" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="kicker">START HERE</div><h2 class="h2">누구에게<br>필요한 수업인가요?</h2></div>
+        <p>같은 유치원 현장에서 세 갈래로 가르쳐요. 보호자, 이 일을 하려는 분, 그리고 교육을 맡길 곳을 찾는 기관.</p>
+      </div>
+      <div class="grid3">
+        <a class="tile who" href="#guardian">
+          <div class="ph"><img src="images/way-owner.jpg" alt="거실 러그 위에서 보호자 앞에 앉아 앉아를 연습하는 말티푸 강아지"></div>
+          <div class="cap"><b>우리 강아지와</b><span>보호자 수업 →</span></div>
+          <p>배변, 짖음, 혼자 있기, 나이 든 뒤의 돌봄까지</p>
+        </a>
+        <a class="tile who" href="#pro">
+          <div class="ph"><img src="images/way-career.jpg" alt="앞치마를 두른 훈련사의 손 신호를 보고 앉아 있는 비숑"></div>
+          <div class="cap"><b>일로 삼고 싶다면</b><span>전문가 과정 →</span></div>
+          <p>유치원 교사, 훈련사, 창업을 준비하는 분</p>
+        </a>
+        <a class="tile who" href="#org">
+          <div class="ph"><img src="images/inst.jpg" alt="밝은 교실에서 보호자들이 반려견과 둘러앉아 시범을 보는 모습"></div>
+          <div class="cap"><b>기관·학교라면</b><span>기관 교육 →</span></div>
+          <p>대학, 고등학교, 지자체, 동물보호센터</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ① 보호자 -->
+  <section class="sec warm" id="guardian">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="kicker">FOR GUARDIANS · 보호자 수업</div><h2 class="h2">과정 이름보다<br>고민으로 고르는 4주</h2></div>
+        <p>주 1회, 4주 동안 우리 강아지를 직접 보며 배워요. <b>첫 주와 4주차에 같은 체크리스트와 영상으로 달라진 점을 함께 확인해요.</b></p>
+      </div>
+
+      <a class="entry" href="#contact">
+        <div class="ph"><img src="images/c-oneday.jpg" alt="노즈워크 매트에 코를 묻은 닥스훈트" loading="lazy"></div>
+        <div class="txt">
+          <span class="tag a" style="align-self:flex-start">처음이라면 여기부터</span>
+          <h3>노즈워크 원데이</h3>
+          <p>90분 동안 우리 강아지의 성향을 함께 보고, 집에서 할 놀이 세 가지를 가져가요. 4주 과정이 맞을지도 이때 같이 이야기해요.</p>
+          <div class="meta"><div><small>보호자 동반 · 90분</small><strong>2만 5천원</strong></div><span class="pill point">원데이 신청하기</span></div>
+        </div>
+      </a>
+
+      <div class="cards">
+        <article class="card">
+          <div class="t"><h3>퍼피 첫 4주<small>생후 2~6개월</small></h3><span class="tag">4주</span></div>
+          <div class="ph"><img src="images/c-puppy.jpg" alt="퀼팅 매트 위에 나란히 앉은 아기 강아지 두 마리" loading="lazy"></div>
+          <p class="promise">배변, 입질, 혼자 있기의 기초를 보호자가 직접 할 수 있게 돼요.</p>
+          <dl><dt>함께 보면 좋은</dt><dd>유치원 퍼피클래스</dd></dl>
+          <div class="price"><strong>30만원</strong><small>주 1회 4주 · 그룹 · 개인 수업 50만원</small></div>
+        </article>
+        <article class="card">
+          <div class="t"><h3>혼자 있기 4주<small>분리불안 · 짖음</small></h3><span class="tag">4주</span></div>
+          <div class="ph"><img src="images/c-alone.jpg" alt="방석에 편하게 누워 장난감을 문 말티푸" loading="lazy"></div>
+          <p class="promise">혼자 있는 시간을 단계별로 늘리는 우리 집 계획을 받아 가요.</p>
+          <dl><dt>함께 보면 좋은</dt><dd>유치원 데이케어</dd></dl>
+          <div class="price"><strong>30만원</strong><small>주 1회 4주 · 그룹 · 개인 수업 50만원</small></div>
+        </article>
+        <article class="card">
+          <div class="t"><h3>노견 홈케어 4주<small>10살 이상</small></h3><span class="tag">4주</span></div>
+          <div class="ph"><img src="images/c-senior.jpg" alt="니트 담요에 기대 쉬는 노견 몰티즈의 얼굴을 감싸는 보호자의 손" loading="lazy"></div>
+          <p class="promise">증상 살피기, 집 환경 바꾸기, 마사지, 마지막 시기 준비. 병원에 가야 할 때를 구분하는 법도 배워요.</p>
+          <dl><dt>자문</dt><dd>수의사 자문</dd></dl>
+          <div class="price"><strong>30만원</strong><small>주 1회 4주 · 그룹 · 개인 수업 50만원</small></div>
+        </article>
+      </div>
+      <div class="note-row"><b>유치원에 다니고 있다면</b><span>퍼피클래스(월 40만원부터), 에듀케어 프로그램(월 35만원)과 함께 안내해 드려요.</span></div>
+    </div>
+  </section>
+
+  <!-- ② 전문가 -->
+  <section class="sec" id="pro">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="kicker">FOR PROFESSIONALS · 전문가 과정</div><h2 class="h2">실제 개와 보낸 시간,<br>수료 뒤의 자리</h2></div>
+        <p>약속은 확인할 수 있는 것으로만 해요. <b>실습 시간과 장소, 기수별 수료 인원, 수료 6개월 뒤의 경로를 공개합니다.</b></p>
+      </div>
+      <div class="gets">
+        <div class="get"><div class="no">01 현장</div><h3>유치원에서 실습</h3><p>운영 중인 유치원에서 실제 반려견과 하루를 보내며 배워요. 과정마다 실습 시간과 장소를 적어 둡니다.</p></div>
+        <div class="get"><div class="no">02 자격</div><h3>자격과 실기 준비</h3><p>등록민간자격 펫에듀케어전문지도사를 준비하고, 국가자격 실기 준비도 과정 안에서 함께 해요.</p></div>
+        <div class="get"><div class="no">03 다음 자리</div><h3>가맹 지점 연결</h3><p>채용과 창업 상담으로 이어 드려요. 면접 기회는 실제로 자리가 있는 만큼만 안내합니다.</p></div>
+      </div>
+      <div class="cards c4">
+        <article class="card">
+          <div class="t"><h3>유치원 교사 입문<small>이틀 과정</small></h3><span class="tag a">NEW</span></div>
+          <div class="ph"><img src="images/c-teacher.jpg" alt="교육생이 비숑에게 하네스를 채우는 모습" loading="lazy"></div>
+          <p class="promise">등원 맞이, 개체 분리, 알림장 쓰기를 이틀 동안 직접 해 봐요. 이 일이 나에게 맞는지 먼저 확인하는 과정이에요.</p>
+          <div class="price"><strong>40만원</strong><small>전문지도사 과정에 등록하면 수강료에서 빼 드려요</small></div>
+        </article>
+        <article class="card">
+          <div class="t"><h3>펫 에듀케어 전문지도사 1급<small>100시간</small></h3><span class="tag">대표 과정</span></div>
+          <div class="ph"><img src="images/c-pro.jpg" alt="훈련사의 기다려 손 신호를 보고 앉아 있는 비숑" loading="lazy"></div>
+          <p class="promise">이론, 유치원 현장 실습, 국가자격 실기 준비까지. 예비 창업자와 현직 종사자도 함께 들어요.</p>
+          <dl><dt>개강</dt><dd>분기마다 · 정원 10~12명</dd></dl>
+          <div class="price"><strong>450만원</strong></div>
+        </article>
+        <article class="card">
+          <div class="t"><h3>국가자격 실기 대비반<small>주말반</small></h3><span class="tag o">개편</span></div>
+          <div class="ph"><img src="images/c-exam.jpg" alt="보호자 왼쪽에 붙어 나란히 걷는 토이푸들" loading="lazy"></div>
+          <p class="promise">내 반려견과 함께, 다른 개가 있는 실제 환경에서 실기를 연습해요.</p>
+          <dl><dt>시험</dt><dd>반려동물행동지도사(국가자격) 실기</dd></dl>
+          <div class="price"><strong>100만원</strong></div>
+        </article>
+        <article class="card">
+          <div class="t"><h3>노견 케어 실무<small>종사자 과정 · 16시간</small></h3><span class="tag o">1기 준비 중</span></div>
+          <div class="ph"><img src="images/c-seniorpro.jpg" alt="노견 시추의 앞발을 살펴보는 손" loading="lazy"></div>
+          <p class="promise">생활 간병과 관찰을 다뤄요. 수의사 자문으로 만들고, 발급하는 자격의 근거를 함께 적어 둡니다.</p>
+          <div class="price"><strong>개설 알림 받기</strong><small>보호자 노견 홈케어 과정을 먼저 운영한 뒤 열어요</small></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ 기관 -->
+  <section class="sec sage" id="org">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="kicker">FOR INSTITUTIONS · 기관 교육</div><h2 class="h2">학교·지자체와 해 본 일을<br>해마다 이어서</h2></div>
+        <p>실제 개와 현장을 가진 운영자가 필요할 때 연락 주세요. 한 번의 특강이 아니라 학기·연간 단위로 함께 짜요.</p>
+      </div>
+      <div class="org">
+        <div class="ph"><img src="images/inst.jpg" alt="밝은 교실에서 보호자들이 반려견과 둘러앉아 시범을 보는 모습" loading="lazy"></div>
+        <div>
+          <div class="rows">
+            <h3>함께한 곳</h3>
+            <div class="row"><b>경기도 평생배움대학 반려동물 양성과정</b><span>2024 · 경기대 운영 · 정원 25명</span></div>
+            <div class="row"><b>교원 키녹 교육·안전관리 컨설팅</b><span>2024</span></div>
+            <div class="row"><b>중부대학교 산학교육 협약</b><span>2020</span></div>
+            <div class="row"><b>수원농생명과학고 · 성보경영고 협약</b><span>현장실습</span></div>
+          </div>
+          <div class="chips">
+            <span>교감 활동 프로그램</span><span>문화교실·매너견 교육</span><span>고교 현장실습 과정</span><span>평생학습·일자리 과정</span><span>입양 뒤 상담·사회화 교육</span>
+          </div>
+          <div class="law"><b>2027년 10월 28일, 개정 동물보호법 시행</b>맡긴 동물을 찾아가지 않으면 유기로 봅니다. 시행 전에 위탁계약, 미인수 대응, 안전 기록을 다루는 점주·교사 실무 하루 과정을 열어요.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 강점 숫자 -->
+  <section class="sec warm">
+    <div class="wrap">
+      <div class="head" style="margin-bottom:30px">
+        <div><div class="kicker">WHY KPICE</div><h2 class="h2">네 가지가<br>한곳에 있어요</h2></div>
+        <p>실습할 현장, 직접 관리하는 자격, 수료 뒤 갈 곳, 기관과 일해 본 경험. 이 넷을 함께 가진 교육원은 흔하지 않아요.</p>
+      </div>
+      <div class="nums">
+        <div class="num"><div class="k">실습 현장</div><b>8년</b><span>반려견 유치원을 직접 운영했어요</span></div>
+        <div class="num"><div class="k">자체 자격</div><b>20기</b><span>2020년 1기부터 이어 온 전문지도사 과정</span></div>
+        <div class="num"><div class="k">수료 뒤 갈 곳</div><b>10곳+</b><span>채용과 창업으로 이어지는 가맹 지점</span></div>
+        <div class="num"><div class="k">기관 경험</div><b>25명</b><span>2024 경기도 평생배움대학 양성과정 정원</span></div>
+      </div>
+      <div class="chips"><span>ISO 9001</span><span>클리커 특허</span><span>벤처기업부설연구소</span><span>서울대 수의대 교수진 자문</span></div>
+      <p class="basis">기수·지점 수는 2026년 11월 교육원 홈페이지 기준이에요. 숫자는 기준일과 함께 고쳐 적어요.</p>
+    </div>
+  </section>
+
+  <!-- 기반: 어디서 보아도 같게 -->
+  <section class="sec" id="facts">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="kicker">BEFORE YOU START · 수강 안내</div><h2 class="h2">신청 전에 알아야 할 것,<br>먼저 적어 둘게요</h2></div>
+        <p>가격, 환불, 자격, 일정은 어느 페이지에서 보아도 같게 씁니다. 교육 정보는 이 사이트 한곳에 모았어요.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><h3>자격</h3><p>펫에듀케어전문지도사는 <b>등록민간자격(제2022-002275호, 관리기관 ㈜반려동물)</b>이에요. 국가자격인 반려동물행동지도사와는 다른 자격이고, 국가자격 실기 준비는 실기 대비반에서 해요.</p></div>
+        <div class="fact"><h3>총비용</h3><p>수강료, 자격 발급비, 교재비를 과정마다 한 줄로 적어요. 발급비가 따로 드는 과정은 그 금액을 수강료 바로 옆에 함께 적어요.</p></div>
+        <div class="fact"><h3>환불</h3><p>과정별 환불 기준을 신청 버튼 바로 위에 둬요. <span class="todo">기준 확정 후 기재</span></p></div>
+        <div class="fact"><h3>일정과 실적</h3><p>2027년 연간 개강 일정을 한 번에 공개해요. 기수별 수료 인원과 수료 6개월 뒤 어디서 일하는지도 함께 적어요.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 룩북 -->
+  <section class="sec warm" id="lookbook">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="kicker">LOOKBOOK</div><h2 class="h2">수업이 열리는<br>유치원의 하루</h2></div>
+        <p>교실은 매일 강아지가 등원하는 유치원이에요. 보호자 수업도, 전문가 실습도 이 하루 안에서 해요.</p>
+      </div>
+      <div class="grid3">
+        <figure class="tile"><div class="ph" style="aspect-ratio:3/2"><img src="images/day-arrive.jpg" alt="아침에 유리문으로 들어오는 포메라니안" loading="lazy"></div><figcaption class="cap"><b>등원</b><span>인사하고 컨디션 살피기</span></figcaption></figure>
+        <figure class="tile"><div class="ph" style="aspect-ratio:3/2"><img src="images/day-nosework.jpg" alt="노즈워크 매트에 코를 묻은 닥스훈트" loading="lazy"></div><figcaption class="cap"><b>노즈워크</b><span>냄새로 푸는 스트레스</span></figcaption></figure>
+        <figure class="tile"><div class="ph" style="aspect-ratio:3/2"><img src="images/day-play.jpg" alt="놀이방에서 인형을 함께 무는 소형견들" loading="lazy"></div><figcaption class="cap"><b>함께 놀기</b><span>친구와 지내는 법</span></figcaption></figure>
+        <figure class="tile"><div class="ph" style="aspect-ratio:3/2"><img src="images/day-nap.jpg" alt="방석 위에서 함께 자는 강아지 두 마리" loading="lazy"></div><figcaption class="cap"><b>낮잠</b><span>쉬는 법도 배워요</span></figcaption></figure>
+        <figure class="tile"><div class="ph" style="aspect-ratio:3/2"><img src="images/day-walk.jpg" alt="은행잎 길을 훈련사와 걷는 비숑" loading="lazy"></div><figcaption class="cap"><b>산책</b><span>줄 당기지 않고 걷기</span></figcaption></figure>
+        <figure class="tile"><div class="ph" style="aspect-ratio:3/2"><img src="images/day-home.jpg" alt="하원 때 보호자에게 뛰어가는 토이푸들" loading="lazy"></div><figcaption class="cap"><b>하원</b><span>오늘 기록을 보호자에게</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 수료생 -->
+  <section class="sec" id="alumni">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="kicker">ALUMNI</div><h2 class="h2">수료하고<br>이렇게 일합니다</h2></div>
+        <p>게시판에 흩어진 후기를 수료 뒤의 모습으로 모아요. 사진 한 장, 한 줄 소감, 지금 하는 일.</p>
+      </div>
+      <div class="grad">
+        <div class="ph"><img src="images/grad.jpg" alt="놀이방 바닥에 앉은 교사를 강아지 다섯 마리가 올려다보는 뒷모습" loading="lazy"></div>
+        <div class="voices">
+          <div class="voice"><span class="k">취업</span><b>“수료생 한 줄 소감이 들어갈 자리”</b><span>○○기 · 반려견 유치원 교사</span></div>
+          <div class="voice"><span class="k">창업</span><b>“수료생 한 줄 소감이 들어갈 자리”</b><span>○○기 · 가맹 유치원 운영</span></div>
+          <div class="voice"><span class="k">보호자</span><b>“4주 전후 기록과 함께 싣는 후기 자리”</b><span>노견 홈케어 ○○반</span></div>
+          <p class="open">수료생 동의를 받은 사진과 글만 실어요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 상담 -->
+  <section id="contact">
+    <div class="bracket">
+      <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+      <h2>처음이라면,<br>90분 노즈워크 원데이부터</h2>
+      <p>우리 강아지를 함께 보고 나서 맞는 과정을 정해도 늦지 않아요.</p>
+      <div class="cta">
+        <a class="pill point lg" href="#contact">원데이 신청하기</a>
+        <a class="pill line lg" href="#contact">상담 신청하기</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot wrap">
+    <div><b>KPICE 한국반려동물평생교육원</b><br>운영 ㈜반려동물 · 털로덮인친구들<br>kpice.co.kr · furryfriends.co.kr</div>
+    <p class="note">홈페이지 개선안(2026. 11. 28.)입니다. 「2027년 교육사업 계획(안)」의 상품 설계를 화면으로 옮겼습니다. 사진은 AI로 만든 예시 이미지이고, 수료생 후기는 자리만 보여 줍니다. 노즈워크 원데이(2만 5천원), 유치원 교사 입문(40만원), 실기 대비반 주말반(100만원)과 보호자 과정의 주제 구성은 계획안의 제안이며 가격은 가정입니다. 그 밖의 과정명·수강료와 8년·20기·10곳+·인증 표기는 2026년 11월 교육원·브랜드 홈페이지에 실린 내용입니다.</p>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a class="k" href="#contact">카카오톡</a>
+  <a class="c" href="#contact">상담 신청하기</a>
+</div>
+
+<script>
+/* 수업 5컷 영상: 화면에 보일 때만 재생, 움직임 줄이기 설정이면 정지 사진 */
+(() => {
+  const vids = [...document.querySelectorAll('.strip video')];
+  if (!vids.length) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const stopAll = () => vids.forEach(v => { v.pause(); });
+  if (reduce.matches) { vids.forEach(v => { v.removeAttribute('autoplay'); v.preload = 'none'; }); stopAll(); return; }
+  vids.forEach((v, k) => { v.playbackRate = 1; v.addEventListener('loadedmetadata', () => { v.currentTime = Math.min(k * 0.6, (v.duration || 1) * 0.5); }, { once: true }); });
+  const io = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }), { threshold: 0.25 });
+  vids.forEach(v => io.observe(v));
+})();
+</script>
+</body>
+</html>
