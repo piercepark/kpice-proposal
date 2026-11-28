@@ -14,8 +14,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://piercepark.github.io/kpice-proposal/">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="preconnect" href="https://fastly.jsdelivr.net" crossorigin>
+<link rel="preload" href="https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_20-07@1.0/TmoneyRoundWindExtraBold.woff" as="font" type="font/woff" crossorigin>
 <style>
+/* 제목 글꼴: 티머니 둥근바람 ExtraBold(무료·웹 임베딩 가능, 수정·재배포 금지라 원본 파일을 CDN에서 그대로, 로고·슬로건 등 BI/CI 사용 불가) */
+@font-face{font-family:'TmoneyRoundWind';src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_20-07@1.0/TmoneyRoundWindExtraBold.woff') format('woff');font-weight:700 900;font-style:normal;font-display:swap}
 :root{
+  --round:'TmoneyRoundWind','Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
   --ink:#2b2420; --ink2:#4d433d; --sub:#857971; --mute:#b5aba3;
   --line:#ece4da; --paper:#fffdf9; --warm:#f7f0e6; --sage:#e8ece2;
   --accent:#e9684f; --point-tint:#fbe8e1; --point-soft:#ffb9aa;
@@ -204,6 +209,14 @@ footer{margin-top:112px;border-top:1px solid var(--line);padding:40px 0 48px;fon
   .marquee .track{animation:none}
   .strip img,.ph img{transition:none}
 }
+
+/* 둥근 글꼴 자리 = 제목·가격·숫자·버튼. 본문·로고(KPICE)·회사 문장은 Pretendard 그대로 */
+.hero h1,.h2,.bracket h2,.entry h3,.card .t h3,.get h3,.fact h3,.tile.who .cap b,
+.entry .meta strong,.card .price strong,.num b,.law b,.pill,.sticky-cta a{font-family:var(--round);font-weight:800;font-synthesis:none}
+.hero h1{letter-spacing:-.03em;line-height:1.04}
+.h2,.bracket h2{letter-spacing:-.03em;line-height:1.1}
+.entry h3,.get h3,.num b{letter-spacing:-.03em}
+.card .t h3 small{font-family:'Pretendard Variable',Pretendard,sans-serif;font-weight:600}
 
 /* 태블릿 */
 @media (max-width:1180px){
