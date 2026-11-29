@@ -36,6 +36,12 @@ a{color:inherit;text-decoration:none}
 .wrap{padding:0 var(--pad);max-width:1680px;margin:0 auto}
 
 /* 띠 */
+.switch{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px;background:#2b2420;padding:8px var(--pad);font-size:13px;line-height:1.3}
+.switch span{color:rgba(255,255,255,.62);margin-right:4px}
+.switch a{color:#fff;text-decoration:none;padding:6px 13px;border-radius:999px;font-weight:700}
+.switch a[aria-current]{background:#fff;color:#2b2420}
+.switch a:not([aria-current]){background:#e9684f}
+@media (max-width:480px){.switch span{display:none}}
 .proposal{background:var(--point-tint);color:var(--ink);font-size:13px;line-height:1.5;padding:9px var(--pad);text-align:center;text-wrap:balance}
 .proposal b{font-weight:800;color:#c94f38;margin-right:6px}
 .marquee{background:var(--ink);color:#fff;font-size:13px;font-weight:500;overflow:hidden;white-space:nowrap;height:34px;display:flex;align-items:center}
@@ -287,6 +293,7 @@ footer{margin-top:112px;border-top:1px solid var(--line);padding:40px 0 48px;fon
 </head>
 <body>
 
+<nav class="switch" aria-label="제안 자료"><span>제안 자료 두 가지</span><a aria-current="page" href="./">홈페이지 개선안</a><a href="deck/">2027 교육사업 계획 발표자료 30쪽 →</a></nav>
 <div class="proposal" role="note"><b>홈페이지 개선 제안(시안)</b>박민규가 만든 페이지로, 한국반려동물평생교육원 공식 사이트가 아닙니다. 사진·영상은 AI로 만든 예시이고, 신청 버튼은 동작하지 않습니다.</div>
 <div class="marquee" aria-label="안내">
   <div class="track">
