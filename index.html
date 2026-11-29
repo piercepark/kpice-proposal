@@ -36,12 +36,23 @@ a{color:inherit;text-decoration:none}
 .wrap{padding:0 var(--pad);max-width:1680px;margin:0 auto}
 
 /* 띠 */
-.switch{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px;background:#2b2420;padding:8px var(--pad);font-size:13px;line-height:1.3}
-.switch span{color:rgba(255,255,255,.62);margin-right:4px}
-.switch a{color:#fff;text-decoration:none;padding:6px 13px;border-radius:999px;font-weight:700}
-.switch a[aria-current]{background:#fff;color:#2b2420}
-.switch a:not([aria-current]){background:#e9684f}
-@media (max-width:480px){.switch span{display:none}}
+.switch{background:#2b2420;padding:12px var(--pad) 14px;text-align:center}
+.switch .sw-lead{display:block;color:rgba(255,255,255,.72);font-size:13px;margin-bottom:9px}
+.switch .sw-lead b{color:#fff;font-weight:700}
+.sw-tabs{display:flex;gap:8px;justify-content:center}
+.sw-tab{display:flex;align-items:center;gap:10px;min-width:0;padding:9px 18px 9px 14px;border-radius:14px;text-decoration:none;line-height:1.25;text-align:left;transition:transform .2s,box-shadow .2s}
+.sw-tab svg{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sw-tab b{display:block;font-size:15px;font-weight:800;white-space:nowrap}
+.sw-tab small{display:block;font-size:12px;font-weight:600;opacity:.8;margin-top:2px;white-space:nowrap}
+.sw-tab.now{background:#fff;color:#2b2420;box-shadow:inset 0 0 0 2px #fff}
+.sw-tab.now small::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#3fa36b;margin-right:5px;vertical-align:1px}
+.sw-tab.go{background:#e9684f;color:#fff;box-shadow:0 0 0 0 rgba(233,104,79,.55);animation:swPulse 2.2s ease-out infinite}
+.sw-tab.go:hover{transform:translateY(-1px);background:#ef7660}
+.sw-tab.go .arr{display:inline-block;margin-left:4px;animation:swArr 1.4s ease-in-out infinite}
+@keyframes swPulse{0%{box-shadow:0 0 0 0 rgba(233,104,79,.55)}70%{box-shadow:0 0 0 10px rgba(233,104,79,0)}100%{box-shadow:0 0 0 0 rgba(233,104,79,0)}}
+@keyframes swArr{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.sw-tab.go,.sw-tab.go .arr{animation:none}}
+@media (max-width:560px){.switch .sw-tab{flex:1 1 0;padding:9px 10px;gap:8px}.switch .sw-tab b{font-size:14px;white-space:normal}.switch .sw-tab svg{width:22px;height:22px}}
 .proposal{background:var(--point-tint);color:var(--ink);font-size:13px;line-height:1.5;padding:9px var(--pad);text-align:center;text-wrap:balance}
 .proposal b{font-weight:800;color:#c94f38;margin-right:6px}
 .marquee{background:var(--ink);color:#fff;font-size:13px;font-weight:500;overflow:hidden;white-space:nowrap;height:34px;display:flex;align-items:center}
@@ -293,7 +304,7 @@ footer{margin-top:112px;border-top:1px solid var(--line);padding:40px 0 48px;fon
 </head>
 <body>
 
-<nav class="switch" aria-label="제안 자료"><span>제안 자료 두 가지</span><a aria-current="page" href="./">홈페이지 개선안</a><a href="deck/">2027 교육사업 계획 발표자료 30쪽 →</a></nav>
+<nav class="switch" aria-label="제안 자료"><span class="sw-lead"><b>박민규 제안 자료 2가지</b> · 버튼을 눌러 오가며 보세요</span><div class="sw-tabs"><a class="sw-tab now" aria-current="page" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><circle cx="6.2" cy="6.6" r=".6"/><circle cx="8.4" cy="6.6" r=".6"/></svg><span><b>홈페이지 개선안</b><small>지금 보는 중</small></span></a><a class="sw-tab go" href="deck/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/><path d="M10.5 8.2v4.6l3.8-2.3z"/></svg><span><b>2027 교육사업 계획 발표자료</b><small>30쪽 · 눌러서 보기<span class="arr">→</span></small></span></a></div></nav>
 <div class="proposal" role="note"><b>홈페이지 개선 제안(시안)</b>박민규가 만든 페이지로, 한국반려동물평생교육원 공식 사이트가 아닙니다. 사진·영상은 AI로 만든 예시이고, 신청 버튼은 동작하지 않습니다.</div>
 <div class="marquee" aria-label="안내">
   <div class="track">
