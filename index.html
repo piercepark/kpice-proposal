@@ -135,6 +135,7 @@ section{scroll-margin-top:84px}
 /* 과정 카드 */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
 .cards.c4{grid-template-columns:repeat(4,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr);margin-top:var(--gap)}
 .card{border:1.5px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;padding:16px 16px 20px;transition:background .2s}
 .card:hover{background:var(--warm)}
 .card .t{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;min-height:48px}
@@ -271,7 +272,7 @@ footer{margin-top:112px;border-top:1px solid var(--line);padding:40px 0 48px;fon
   .entry{grid-template-columns:1fr}
   .entry .ph{min-height:0;aspect-ratio:3/2}
   .entry .txt{padding:24px 22px}
-  .cards,.cards.c4{grid-template-columns:1fr}
+  .cards,.cards.c4,.cards.c2{grid-template-columns:1fr}
   .card .ph{aspect-ratio:3/2}
   .gets{grid-template-columns:1fr;margin-bottom:36px}
   .get,.get + .get{padding:22px 0;border-left:0;border-bottom:1px solid var(--line)}
@@ -304,7 +305,7 @@ footer{margin-top:112px;border-top:1px solid var(--line);padding:40px 0 48px;fon
 </head>
 <body>
 
-<nav class="switch" aria-label="제안 자료"><span class="sw-lead"><b>박민규 제안 자료 2가지</b> · 버튼을 눌러 오가며 보세요</span><div class="sw-tabs"><a class="sw-tab now" aria-current="page" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><circle cx="6.2" cy="6.6" r=".6"/><circle cx="8.4" cy="6.6" r=".6"/></svg><span><b>홈페이지 개선안</b><small>지금 보는 중</small></span></a><a class="sw-tab go" href="deck/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/><path d="M10.5 8.2v4.6l3.8-2.3z"/></svg><span><b>2027 교육사업 계획 발표자료</b><small>30쪽 · 눌러서 보기<span class="arr">→</span></small></span></a></div></nav>
+<nav class="switch" aria-label="제안 자료"><span class="sw-lead"><b>박민규 제안 자료 2가지</b> · 버튼을 눌러 오가며 보세요</span><div class="sw-tabs"><a class="sw-tab now" aria-current="page" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><circle cx="6.2" cy="6.6" r=".6"/><circle cx="8.4" cy="6.6" r=".6"/></svg><span><b>홈페이지 개선안</b><small>지금 보는 중</small></span></a><a class="sw-tab go" href="deck/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/><path d="M10.5 8.2v4.6l3.8-2.3z"/></svg><span><b>2027 교육사업 계획 발표자료</b><small>34쪽 · 눌러서 보기<span class="arr">→</span></small></span></a></div></nav>
 <div class="proposal" role="note"><b>홈페이지 개선 제안(시안)</b>박민규가 만든 페이지로, 한국반려동물평생교육원 공식 사이트가 아닙니다. 사진·영상은 AI로 만든 예시이고, 신청 버튼은 동작하지 않습니다.</div>
 <div class="marquee" aria-label="안내">
   <div class="track">
@@ -323,6 +324,7 @@ footer{margin-top:112px;border-top:1px solid var(--line);padding:40px 0 48px;fon
   <div class="bar wrap">
     <nav class="nav" aria-label="주 메뉴">
       <a href="#guardian">보호자</a>
+      <a href="#life">실전 수업</a>
       <a href="#pro">전문가</a>
       <a href="#org">기관</a>
       <a href="#facts">수강 안내</a>
@@ -338,6 +340,7 @@ footer{margin-top:112px;border-top:1px solid var(--line);padding:40px 0 48px;fon
         <summary aria-label="메뉴 열기"><i></i></summary>
         <nav aria-label="모바일 메뉴">
           <a href="#guardian">보호자 수업</a>
+          <a href="#life">생활 속 실전 수업</a>
           <a href="#pro">전문가 과정</a>
           <a href="#org">기관 교육</a>
           <a href="#facts">수강 안내</a>
@@ -444,6 +447,67 @@ footer{margin-top:112px;border-top:1px solid var(--line);padding:40px 0 48px;fon
     </div>
   </section>
 
+  <!-- ①+ 생활 속 실전 수업 (2027 시범 · 사업계획서 10장) -->
+  <section class="sec" id="life">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="kicker">IN REAL LIFE · 2027 시범 수업</div><h2 class="h2">다니던 곳에서,<br>실제 상황으로</h2></div>
+        <p>하원하는 길, 호텔에 맡기는 날, 카페에 가는 날. <b>보호자가 이미 오가는 자리에서 짧게 배우는 시범 수업이에요.</b> 정원을 작게 열고, 결과를 보고 정식 과정으로 만들어요.</p>
+      </div>
+
+      <a class="entry" href="#contact">
+        <div class="ph"><img src="images/c-report.jpg" alt="하원할 때 리드줄을 보호자에게 건네는 손과 올려다보는 토이푸들" loading="lazy"></div>
+        <div class="txt">
+          <span class="tag a" style="align-self:flex-start">유치원에 다니고 있다면</span>
+          <h3>등원 리포트 · 하원 15분 코칭</h3>
+          <p>한 달에 한 번, 우리 강아지의 사회성·혼자 있기·산책 매너·집중을 한 장에 정리해 드려요. 연습이 필요한 부분이 보이면, 선생님이 낮 동안 한 연습을 하원할 때 15분 동안 그대로 알려 드려요. 주말에 따로 나오지 않아도 돼요.</p>
+          <div class="meta"><div><small>리포트는 재원생 무료 · 코칭 2회</small><strong>6만원</strong></div><span class="pill point">코칭 신청하기</span></div>
+        </div>
+      </a>
+
+      <div class="cards">
+        <article class="card">
+          <div class="t"><h3>호텔 유학<small>2박 이상 맡길 때</small></h3><span class="tag o">시범</span></div>
+          <div class="ph"><img src="images/c-stay.jpg" alt="호텔식 흰 담요 위에 엎드린 강아지와 작은 여행가방" loading="lazy"></div>
+          <p class="promise">머무는 동안 습관 하나(매트에서 기다리기, 줄 당김 줄이기)를 하루 두 번 연습하고, 데리러 오는 날 30분 동안 집에서 이어 가는 법을 알려 드려요.</p>
+          <dl><dt>정원</dt><dd>하루 3~4마리</dd></dl>
+          <div class="price"><strong>+15만원</strong><small>3박 기준 · 호텔 요금 별도</small></div>
+        </article>
+        <article class="card">
+          <div class="t"><h3>외출 매너 패스<small>카페·식당에 함께 갈 때</small></h3><span class="tag a">NEW</span></div>
+          <div class="ph"><img src="images/c-manner.jpg" alt="카페 테이블 아래 매트에 차분히 엎드린 웰시코기" loading="lazy"></div>
+          <p class="promise">테이블 아래에서 기다리기, 음식과 직원 지나치기, 다른 개를 보고 참기를 두 번 연습하고 실제 동반 카페에서 확인해요. 통과하면 매너 패스 태그를 드려요.</p>
+          <dl><dt>혜택</dt><dd>제휴 동반 카페 · 펫파크 · 캠핑 페스티벌</dd></dl>
+          <div class="price"><strong>12만원</strong><small>2회 · 교육 수료 표시이며 공공 인증이 아니에요</small></div>
+        </article>
+        <article class="card">
+          <div class="t"><h3>협동 케어 3주<small>발톱·빗질·진료가 힘든 아이</small></h3><span class="tag o">시범</span></div>
+          <div class="ph"><img src="images/c-coop.jpg" alt="말아 둔 수건에 스스로 턱을 얹은 말티즈와 브러시를 든 손" loading="lazy"></div>
+          <p class="promise">강아지가 스스로 턱을 대고 손질을 기다리도록 연습해요. 미용실과 병원이 덜 무서워져요. 아픈 곳이 의심되면 진료를 먼저 권해요.</p>
+          <dl><dt>자문</dt><dd>수의사 자문</dd></dl>
+          <div class="price"><strong>22만원</strong><small>주 1회 3주 · 그룹 · 개인 수업 38만원</small></div>
+        </article>
+      </div>
+      <div class="cards c2">
+        <article class="card">
+          <div class="t"><h3>산책 실전반<small>다른 개를 보면 짖는 아이</small></h3><span class="tag o">시범</span></div>
+          <div class="ph"><img src="images/c-helper.jpg" alt="몇 걸음 떨어져 차분히 서 있는 두 강아지" loading="lazy"></div>
+          <p class="promise">유치원에서 고른 차분한 헬퍼견과 거리를 조절하며, 짖지 않고 지나가는 연습을 3주 동안 해요.</p>
+          <dl><dt>안전</dt><dd>시작 전 성향 확인 · 물림 이력이 있으면 개인 수업</dd></dl>
+          <div class="price"><strong>24만원</strong><small>주 1회 3주 · 소그룹</small></div>
+        </article>
+        <article class="card">
+          <div class="t"><h3>아기 맞이 준비<small>출산을 앞둔 가정</small></h3><span class="tag o">시범</span></div>
+          <div class="ph"><img src="images/c-baby.jpg" alt="아기 담요와 작은 신발 냄새를 맡는 강아지" loading="lazy"></div>
+          <p class="promise">아기 울음소리, 유모차, 새 냄새에 미리 익숙해지게 하고, 조리원에 있는 동안은 호텔·유치원이 맡아요.</p>
+          <dl><dt>시작</dt><dd>90분 부부 세미나 3만원</dd></dl>
+          <div class="price"><strong>상담 후 안내</strong><small>출산 전 교육 2회 + 조리원 기간 위탁</small></div>
+        </article>
+      </div>
+      <div class="note-row"><b>시범 수업이에요</b><span>정원을 작게 열고, 전후 기록과 만족도를 보고 정식 과정으로 만들어요.</span></div>
+    </div>
+  </section>
+
   <!-- ② 전문가 -->
   <section class="sec" id="pro">
     <div class="wrap">
@@ -484,6 +548,15 @@ footer{margin-top:112px;border-top:1px solid var(--line);padding:40px 0 48px;fon
           <div class="price"><strong>개설 알림 받기</strong><small>보호자 노견 홈케어 과정을 먼저 운영한 뒤 열어요</small></div>
         </article>
       </div>
+      <a class="entry" href="#contact" style="margin-top:var(--gap);margin-bottom:0">
+        <div class="ph"><img src="images/c-partner.jpg" alt="앞치마를 한 강사 두 명이 소그룹 보호자 수업을 함께 진행하는 교실" loading="lazy"></div>
+        <div class="txt">
+          <span class="tag o" style="align-self:flex-start">수료 뒤 첫 수업</span>
+          <h3>파트너 강사 트랙</h3>
+          <p>실기 평가를 통과한 수료생은 원데이·출장 수업의 보조 강사로 먼저 현장에 서요. 이후 빈 시간대 교실에서 내 이름의 작은 클래스를 열어 볼 수 있어요. 자리는 실제로 열리는 수업만큼 안내해요.</p>
+          <div class="meta"><div><small>보조 강사 회당 5만~8만원 · 내 클래스 수익 7:3</small><strong>보조 강사부터</strong></div><span class="pill point">자세히 묻기</span></div>
+        </div>
+      </a>
     </div>
   </section>
 
@@ -505,11 +578,20 @@ footer{margin-top:112px;border-top:1px solid var(--line);padding:40px 0 48px;fon
             <div class="row"><b>수원농생명과학고 · 성보경영고 협약</b><span>현장실습</span></div>
           </div>
           <div class="chips">
-            <span>교감 활동 프로그램</span><span>문화교실·매너견 교육</span><span>고교 현장실습 과정</span><span>평생학습·일자리 과정</span><span>입양 뒤 상담·사회화 교육</span>
+            <span>아파트 단지 출장 원데이</span><span>교감 활동 프로그램</span><span>문화교실·매너견 교육</span><span>고교 현장실습 과정</span><span>평생학습·일자리 과정</span><span>입양 뒤 상담·사회화 교육</span>
           </div>
           <div class="law"><b>2027년 10월 28일, 개정 동물보호법 시행</b>맡긴 동물을 찾아가지 않으면 유기로 봅니다. 시행 전에 위탁계약, 미인수 대응, 안전 기록을 다루는 점주·교사 실무 하루 과정을 열어요.</div>
         </div>
       </div>
+      <a class="entry" href="#contact" style="margin-top:var(--gap);margin-bottom:0;background:#fff">
+        <div class="ph"><img src="images/c-apt.jpg" alt="아파트 커뮤니티 라운지에서 주민들이 반려견과 함께 강사의 시범을 보는 모습" loading="lazy"></div>
+        <div class="txt">
+          <span class="tag a" style="align-self:flex-start">NEW · 입주자대표회의·관리사무소</span>
+          <h3>아파트 단지 출장 원데이</h3>
+          <p>단지 커뮤니티센터로 찾아가 90분 동안 펫티켓, 엘리베이터 매너, 짖음 예방을 다뤄요. 반려인과 이웃이 같이 듣는 자리라 민원을 줄이는 데서 시작해요.</p>
+          <div class="meta"><div><small>단지 예산 · 첫 단지는 실비</small><strong>100만~150만원</strong></div><span class="pill point">단지 제안 받기</span></div>
+        </div>
+      </a>
     </div>
   </section>
 
@@ -601,7 +683,7 @@ footer{margin-top:112px;border-top:1px solid var(--line);padding:40px 0 48px;fon
 <footer>
   <div class="foot wrap">
     <div><b>KPICE 한국반려동물평생교육원</b><br>운영 ㈜반려동물 · 털로덮인친구들<br>kpice.co.kr · furryfriends.co.kr</div>
-    <p class="note">홈페이지 개선안(2026. 11. 28.)입니다. 「2027년 교육사업 계획(안)」의 상품 설계를 화면으로 옮겼습니다. 사진은 AI로 만든 예시 이미지이고, 수료생 후기는 자리만 보여 줍니다. 노즈워크 원데이(2만 5천원), 유치원 교사 입문(40만원), 실기 대비반 주말반(100만원)과 보호자 과정의 주제 구성은 계획안의 제안이며 가격은 가정입니다. 그 밖의 과정명·수강료와 8년·20기·10곳+·인증 표기는 2026년 11월 교육원·브랜드 홈페이지에 실린 내용입니다.</p>
+    <p class="note">홈페이지 개선안(2026. 11. 28., 12. 2. 보완)입니다. 「2027년 교육사업 계획(안)」의 상품 설계를 화면으로 옮겼습니다. 사진은 AI로 만든 예시 이미지이고, 수료생 후기는 자리만 보여 줍니다. 노즈워크 원데이(2만 5천원), 유치원 교사 입문(40만원), 실기 대비반 주말반(100만원), 「다니던 곳에서, 실제 상황으로」의 시범 수업 다섯 가지와 하원 코칭, 파트너 강사 트랙, 아파트 단지 출장 원데이, 보호자 과정의 주제 구성은 계획안의 제안이며 가격은 가정입니다. 그 밖의 과정명·수강료와 8년·20기·10곳+·인증 표기는 2026년 11월 교육원·브랜드 홈페이지에 실린 내용입니다.</p>
   </div>
 </footer>
 
